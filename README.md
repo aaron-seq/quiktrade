@@ -92,10 +92,10 @@ On the built site, the page is made once. After that, the server only hands it o
 
 ```mermaid
 flowchart TD
-  A["items.ts: the items"] --> B["page.tsx: the page"]
+  A["items.ts"] --> B["page.tsx"]
   B --> C["npm run build"]
-  D["globals.css: the look"] --> C
-  C --> E["a small server"]
+  D["globals.css"] --> C
+  C --> E["small server"]
   E --> F["your browser"]
 ```
 
