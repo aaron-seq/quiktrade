@@ -91,12 +91,12 @@ GitHub builds and opens this container on every change.
 On the built site, the page is made once. After that, the server only hands it out.
 
 ```mermaid
-flowchart LR
-  items["app/items.ts<br>three made-up items"] --> page["app/page.tsx<br>the page"]
-  page --> build["npm run build"]
-  look["app/globals.css<br>the look"] --> build
-  build --> server["small Node server"]
-  server --> browser["your browser"]
+flowchart TD
+  A["items.ts: the items"] --> B["page.tsx: the page"]
+  B --> C["npm run build"]
+  D["globals.css: the look"] --> C
+  C --> E["a small server"]
+  E --> F["your browser"]
 ```
 
 Choosing New or Used never asks the server again. The buttons are plain radio inputs, and one style rule inside the page hides the other items.
