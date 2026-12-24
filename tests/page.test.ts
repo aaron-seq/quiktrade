@@ -119,3 +119,23 @@ test("each warranty says it is the seller's word, or there is none", () => {
     "No warranty",
   ]);
 });
+
+test("the layout adds no words of its own", () => {
+  assert.match(readFileSync("app/layout.tsx", "utf8"), /<body>\{children\}<\/body>/);
+});
+
+test("one rule hides items, and nothing can beat it", () => {
+  assert.doesNotMatch(css, /@/, "the rule only works on some screens");
+  const all = html + readFileSync("app/globals.css", "utf8");
+  assert.deepEqual(all.match(/display:\s*none|!important|visibility:|\sstyle=|\shidden(?==|>)/g), ["display: none"]);
+});
+
+test("the choices are one radio group", () => {
+  const seen = inputs.map(({ open }) => [attr(open, "type"), attr(open, "name"), /\sdisabled/.test(open)]);
+  assert.deepEqual(seen, inputs.map(() => ["radio", "show", false]));
+});
+
+test("a New item has no fault, every fault shows, every item says Not checked", () => {
+  for (const { condition, fault } of itemsModule.items) if (fault) assert.ok(condition !== "new" && text.includes(fault), fault);
+  assert.equal(text.filter((t) => t === "Not checked").length, cards.length);
+});

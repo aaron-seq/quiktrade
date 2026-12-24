@@ -51,7 +51,7 @@ jobs:
           grep '<p class="notice">Test site. Everything here is made up.</p>' page.html > /dev/null
           grep -oE '/_next/static/[^"]+\.css' page.html > css.txt
           curl -fsS --max-time 5 -o /dev/null "http://127.0.0.1:3000$(head -1 css.txt)"
-          grep -i "content-security-policy: frame-ancestors 'none'" headers.txt
+          tr -d '\r' < headers.txt | grep -ix "content-security-policy: frame-ancestors 'none'"
           grep -i "x-content-type-options: nosniff" headers.txt
           ! grep -i "x-powered-by" headers.txt || exit 1
       - if: failure()

@@ -20,9 +20,9 @@ test("prices look Indian", () => {
 });
 
 test("the page makes no banned claim", () => {
-  const files = globSync("app/**/*.{ts,tsx}");
+  const files = globSync("app/**/*.{ts,tsx,css,svg}");
   assert.ok(files.length >= 3);
   for (const file of files) {
-    assert.doesNotMatch(readFileSync(file, "utf8"), /verified|certified|genuine|guaranteed|assured/i, file);
+    assert.doesNotMatch(readFileSync(file, "utf8"), /verif|certif|genuine|guarant|assur/i, file);
   }
 });
