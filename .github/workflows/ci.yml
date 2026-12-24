@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: windows-latest, node: 22 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  container:
+    name: The container starts and serves the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t quiktrade .
+      - run: docker run -d --name quiktrade -p 127.0.0.1:3000:3000 quiktrade
+      - name: Read the page, its style file and its headers
+        run: |
+          curl -fsS --max-time 5 --retry 10 --retry-delay 1 --retry-all-errors -D headers.txt -o page.html http://127.0.0.1:3000/
+          grep '<p class="notice">Test site. Everything here is made up.</p>' page.html > /dev/null
+          grep -oE '/_next/static/[^"]+\.css' page.html > css.txt
+          curl -fsS --max-time 5 -o /dev/null "http://127.0.0.1:3000$(head -1 css.txt)"
+          grep -i "content-security-policy: frame-ancestors 'none'" headers.txt
+          grep -i "x-content-type-options: nosniff" headers.txt
+          ! grep -i "x-powered-by" headers.txt || exit 1
+      - if: failure()
+        run: docker logs quiktrade

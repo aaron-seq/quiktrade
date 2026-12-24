@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" width="960" height="190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Set up in three steps</title>
+  <g fill="#161b26" stroke="#3a4456" stroke-width="2"><rect x="1" y="1" width="286" height="188" rx="14"/><rect x="337" y="1" width="286" height="188" rx="14"/><rect x="673" y="1" width="286" height="188" rx="14"/></g>
+  <g fill="none" stroke="#8fa8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M298 95h28m-9-9 9 9-9 9"/><path d="M634 95h28m-9-9 9 9-9 9"/></g>
+  <g fill="#8fa8ff"><circle cx="36" cy="40" r="16"/><circle cx="372" cy="40" r="16"/><circle cx="708" cy="40" r="16"/></g>
+  <g fill="#0d1117" font-size="16" font-weight="700" text-anchor="middle"><text x="36" y="46">1</text><text x="372" y="46">2</text><text x="708" y="46">3</text></g>
+  <g fill="#eef2f8" font-size="20" font-weight="700"><text x="64" y="47">Get the code</text><text x="400" y="47">Get the packages</text><text x="736" y="47">Open the page</text></g>
+  <g fill="#263041"><rect x="20" y="74" width="248" height="38" rx="6"/><rect x="356" y="74" width="248" height="38" rx="6"/><rect x="692" y="74" width="248" height="38" rx="6"/></g>
+  <g fill="#eef2f8" font-size="18" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace"><text x="34" y="99">git clone …</text><text x="370" y="99">npm ci</text><text x="706" y="99">npm run dev</text></g>
+  <g fill="#a9b4c6" font-size="16"><text x="20" y="144">Needs Git, and Node.js</text><text x="20" y="166">22.18 or newer.</text><text x="356" y="144">No keys, no settings</text><text x="356" y="166">and no database.</text><text x="692" y="144">Then open</text><text x="692" y="166">http://127.0.0.1:3000</text></g>
+</svg>

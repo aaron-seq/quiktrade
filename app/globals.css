@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e8ecf1;
+  color: #16203a;
+  font: 1rem/1.5 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+.price {
+  font-family: var(--anek), system-ui, sans-serif;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  line-height: 1.15;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.notice {
+  padding: 10px 16px;
+  background: #ffebc2;
+  color: #7a4300;
+  text-align: center;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+h1 {
+  padding: 16px;
+  background: #fff;
+  font-size: 1.625rem;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: #fff;
+}
+
+legend,
+input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+label {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1.5px solid #233e9e;
+  color: #233e9e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+label:first-of-type {
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+label:last-of-type {
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+:checked + label {
+  background: #233e9e;
+  color: #fff;
+}
+
+/* High contrast mode drops our colours. Use the ones that the person chose. */
+@media (forced-colors: active) {
+  :checked + label {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+:focus-visible + label {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+
+.help {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: #4a5570;
+}
+
+ul {
+  grid-column: 1 / -1;
+  margin: 16px -16px 0;
+  background: #e8ecf1;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 12px 12px 16px;
+  background: #fff;
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.price {
+  font-size: 1.75rem;
+}
+
+.condition,
+.fault {
+  font-weight: 600;
+}
+
+.fault {
+  color: #a3221b;
+}

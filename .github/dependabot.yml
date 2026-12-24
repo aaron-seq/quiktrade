@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      packages: { patterns: ["*"] }
+    ignore:
+      # The code style tools do not work with TypeScript 7 yet.
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+      # Stay on the types for the oldest Node we support.
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    ignore:
+      - { dependency-name: node, update-types: ["version-update:semver-major"] }
